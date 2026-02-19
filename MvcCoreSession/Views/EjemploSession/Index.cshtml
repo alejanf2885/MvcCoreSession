@@ -1,0 +1,58 @@
+﻿@model List<Mascota>
+@using MvcCoreSession.Helpers;
+@using MvcCoreSession.Extensions;
+
+
+<h1>Ejemplo Session</h1>
+
+<h2>@Context.Session.GetString("nombre")</h2>
+<h2>@Context.Session.GetString("hora")</h2>
+
+
+<h2>@Context.Session.GetString("nombre")</h2>
+<h2>@Context.Session.GetString("hora")</h2>
+
+@if(Model != null)
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Raza</th>
+                <th>Edad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Mascota mascota in Model)
+            {
+                <tr>
+                    <td>@mascota.Nombre</td>
+                    <td>@mascota.Raza</td>
+                    <td>@mascota.Edad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+<ul>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionSimple">Session Simple</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionMascotaBytes">Session Mascota</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionCollectionBytes">Session Mascotas</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionMascotaJson">Session Mascota Json</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionMascotaGeneric">SessionMascotaGeneric</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-area="" asp-controller="EjemploSession" asp-action="SessionMascotasCollectionGeneric">SessionMascotasCollectionGeneric</a>
+    </li>
+</ul>
